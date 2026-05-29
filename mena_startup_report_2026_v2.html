@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENA Startup Demand Report - 2026</title>
+  <meta name="description" content="A research-rich MENA startup report with an executive eagle view and deep-dive feasibility studies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;700;800&family=Noto+Naskh+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem("menaReportThemeMode");
+        const savedPalette = localStorage.getItem("menaReportPalette");
+        const savedLanguage = localStorage.getItem("menaReportLanguage");
+        const allowedPalettes = ["aurora", "desert", "ocean", "sunset", "plum", "graphite"];
+        document.documentElement.dataset.theme = savedTheme === "light" ? "light" : "dark";
+        document.documentElement.dataset.palette = allowedPalettes.includes(savedPalette) ? savedPalette : "aurora";
+        document.documentElement.dataset.lang = savedLanguage === "ar" ? "ar" : "en";
+        document.documentElement.lang = document.documentElement.dataset.lang;
+        document.documentElement.dir = document.documentElement.dataset.lang === "ar" ? "rtl" : "ltr";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+        document.documentElement.dataset.palette = "aurora";
+        document.documentElement.dataset.lang = "en";
+        document.documentElement.lang = "en";
+        document.documentElement.dir = "ltr";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="mena_startup_theme.css">
+  <style>
+    :root {
+      --bg: #06080c;
+      --bg2: #0b1117;
+      --bg3: #121924;
+      --panel: rgba(17, 23, 34, 0.9);
+      --panel2: rgba(13, 18, 28, 0.92);
+      --border: rgba(255,255,255,0.07);
+      --border2: rgba(255,255,255,0.12);
+      --text: #f5f2ea;
+      --text2: #afb5c0;
+      --text3: #778094;
+      --accent: #c6f25b;
+      --accent2: #76dfd0;
+      --blue: #8cb1ff;
+      --amber: #ffc463;
+      --violet: #bf95ff;
+      --rose: #ff8fa6;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 22px;
+      --radius2: 16px;
+      --font-display: "DM Serif Display", serif;
+      --font-body: "Inter", sans-serif;
+      --font-mono: "DM Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(198,242,91,0.11), transparent 25%),
+        radial-gradient(circle at 100% 10%, rgba(118,223,208,0.09), transparent 20%),
+        radial-gradient(circle at 50% 100%, rgba(140,177,255,0.07), transparent 25%),
+        linear-gradient(180deg, #05070b 0%, #070b10 40%, #06080c 100%);
+      color: var(--text);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      min-height: 100vh;
+    }
+    @keyframes floaty {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-8px); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 0.95; transform: scale(1.04); }
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      filter: blur(2px);
+      transition: opacity 0.75s ease, transform 0.75s ease, filter 0.75s ease;
+      transition-delay: var(--delay, 0ms);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    ::selection { background: rgba(198,242,91,0.25); color: var(--text); }
+    a { color: inherit; }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.06;
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.7) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.7) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at center, black 34%, transparent 82%);
+    }
+
+    .wrap {
+      width: min(1220px, calc(100% - 28px));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(6,8,12,0.7);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .topbar-inner {
+      width: min(1220px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(198,242,91,0.95), rgba(118,223,208,0.85));
+      box-shadow: 0 10px 30px rgba(198,242,91,0.2);
+      flex: 0 0 auto;
+    }
+    .brand-copy { min-width: 0; }
+    .brand-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+    .brand-title {
+      font-size: 14px;
+      color: var(--text2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topnav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .topnav a {
+      color: var(--text3);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .topnav a:hover { color: var(--text); }
+
+    .hero {
+      padding: 52px 0 24px;
+      position: relative;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(198,242,91,0.18);
+      background: rgba(198,242,91,0.06);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(198,242,91,0.12);
+    }
+    .hero-title {
+      margin: 0;
+      max-width: 10ch;
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+    }
+    .hero-title em {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .hero-copy {
+      max-width: 740px;
+      margin: 18px 0 0;
+      color: var(--text2);
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--text2);
+      font-size: 13px;
+    }
+    .pill strong { color: var(--text); font-weight: 700; }
+    .pill.hot {
+      border-color: rgba(198,242,91,0.22);
+      background: rgba(198,242,91,0.08);
+      color: var(--accent);
+    }
+
+    .hero-panel {
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.07);
+      background: linear-gradient(180deg, rgba(19,26,37,0.95), rgba(12,17,25,0.95));
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: grid;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      animation: floaty 7s ease-in-out infinite alternate;
+    }
+    .hero-panel::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(circle at 20% 15%, rgba(198,242,91,0.12), transparent 30%), radial-gradient(circle at 95% 0%, rgba(118,223,208,0.12), transparent 26%);
+      pointer-events: none;
+      opacity: 0.55;
+    }
+    .hero-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-verdict {
+      border-radius: 18px;
+      border: 1px solid rgba(198,242,91,0.14);
+      background: linear-gradient(180deg, rgba(198,242,91,0.07), rgba(255,255,255,0.02));
+      padding: 16px;
+    }
+    .hero-verdict .kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero-verdict .headline {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1.05;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, var(--text), var(--accent), var(--text));
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 10s linear infinite alternate;
+    }
+    .hero-verdict .copy {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+    .hero-verdict .mini-row {
+      display: grid;
+      gap: 8px;
+    }
+    .hero-verdict .mini {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      font-size: 13px;
+      color: var(--text2);
+    }
+    .hero-verdict .mini strong {
+      color: var(--text);
+      font-weight: 700;
+      flex: 0 0 auto;
+    }
+    .hero-panel h3 {
+      margin: 0;
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .stat {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      min-height: 112px;
+    }
+    .stat .label {
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .stat .value {
+      font-family: var(--font-display);
+      font-size: 27px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat .desc {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .stat .value.green { color: var(--accent); }
+    .stat .value.blue { color: var(--blue); }
+    .stat .value.amber { color: var(--amber); }
+    .stat .value.teal { color: var(--accent2); }
+
+    .section {
+      padding: 34px 0;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 400;
+      line-height: 1.02;
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .section-note {
+      max-width: 640px;
+      color: var(--text2);
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .panel {
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(17,24,35,0.95), rgba(10,14,20,0.95));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .panel h3, .panel h4 {
+      margin: 0;
+    }
+    .panel-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .panel-sub {
+      margin: 0 0 16px;
+      color: var(--text2);
+      font-size: 13px;
+    }
+
+    .metric-card {
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(20,27,39,0.95), rgba(11,15,22,0.95));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      min-height: 180px;
+    }
+    .metric-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(198,242,91,0.16);
+      background: rgba(198,242,91,0.08);
+      color: var(--accent);
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+    .metric-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+    .metric-card p {
+      margin: 0;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 360px;
+    }
+    .chart-wrap.large {
+      min-height: 420px;
+    }
+    canvas { width: 100% !important; height: 100% !important; }
+
+    .ranking-list {
+      display: grid;
+      gap: 12px;
+    }
+    .ranking-row {
+      display: grid;
+      grid-template-columns: 44px 1.15fr 1fr 96px;
+      gap: 14px;
+      align-items: center;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+    .rank-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--text3);
+    }
+    .rank-title {
+      margin: 0 0 4px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .rank-meta {
+      color: var(--text3);
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .rank-note {
+      color: var(--text2);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .score-block {
+      text-align: right;
+      justify-self: end;
+    }
+    .score-block .value {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .score-track {
+      width: 96px;
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      margin-left: auto;
+      position: relative;
+    }
+    .score-track > i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--value, 50%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .board-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 14px;
+      min-height: 128px;
+    }
+    .board-card .kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-bottom: 8px;
+    }
+    .board-card .big {
+      font-family: var(--font-display);
+      font-size: 24px;
+      margin-bottom: 6px;
+      line-height: 1.05;
+    }
+    .board-card .body {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .case-intro {
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(20,27,39,0.95), rgba(11,15,22,0.95));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .case-intro-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .case-intro .eyebrow-mini {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .case-intro h3 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.08;
+      font-weight: 800;
+    }
+    .case-intro p {
+      margin: 0;
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .case-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(16,22,32,0.96), rgba(10,14,20,0.96));
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: var(--shadow);
+    }
+    .case-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--idea, var(--accent)), transparent);
+    }
+    .case-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 18px 18px 8px;
+    }
+    .case-top h3 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      line-height: 1.12;
+      font-weight: 800;
+    }
+    .case-top p {
+      margin: 0;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .case-badge {
+      flex: 0 0 auto;
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text3);
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .case-copy {
+      padding: 0 18px 14px;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .case-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+    .case-stat {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 12px;
+      min-height: 92px;
+    }
+    .case-stat .num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      line-height: 1;
+      margin-bottom: 6px;
+      color: var(--idea, var(--accent));
+    }
+    .case-stat .lab {
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .case-stat .txt {
+      color: var(--text2);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .case-timeline {
+      display: grid;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+    .case-step {
+      display: grid;
+      grid-template-columns: 26px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+    .case-step .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: grid;
+      place-items: center;
+      color: var(--idea, var(--accent));
+      font-family: var(--font-mono);
+      font-size: 10px;
+      flex: 0 0 auto;
+    }
+    .case-step .txt strong {
+      display: block;
+      margin-bottom: 3px;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .case-step .txt span {
+      color: var(--text2);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+    .case-bars {
+      display: grid;
+      gap: 10px;
+      padding: 0 18px 18px;
+    }
+    .case-bar {
+      display: grid;
+      grid-template-columns: 126px 1fr 38px;
+      gap: 10px;
+      align-items: center;
+    }
+    .case-bar span {
+      color: var(--text2);
+      font-size: 12px;
+    }
+    .case-bar .track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .case-bar .track > i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--value, 50%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--idea, var(--accent)), rgba(255,255,255,0.95));
+    }
+    .case-bar b {
+      text-align: right;
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .case-foot {
+      padding: 0 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .case-foot .note {
+      color: var(--text3);
+      font-size: 12px;
+    }
+
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .insight-card {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--idea, var(--accent)), transparent);
+    }
+    .insight-label {
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .insight-value {
+      font-family: var(--font-display);
+      font-size: 34px;
+      line-height: 1;
+      margin-bottom: 8px;
+      color: var(--idea, var(--accent));
+    }
+    .insight-copy {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .insight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .simulation-panel {
+      margin-top: 14px;
+    }
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .sim-card {
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(18,24,34,0.95), rgba(11,15,22,0.95));
+      box-shadow: var(--shadow);
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      gap: 12px;
+    }
+    .sim-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -20% -36px -20%;
+      height: 100px;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.08), transparent 65%);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+    .sim-head {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .sim-head h3 {
+      margin: 0 0 4px;
+      font-size: 18px;
+      line-height: 1.15;
+    }
+    .sim-head p {
+      margin: 0;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .sim-kicker {
+      padding: 7px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      flex: 0 0 auto;
+    }
+    .sim-chart {
+      position: relative;
+      height: 160px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+      overflow: hidden;
+      padding: 12px;
+    }
+    .sim-chart svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .sim-line {
+      fill: none;
+      stroke: var(--idea, var(--accent));
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 10px rgba(198,242,91,0.20));
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawLine 1.8s ease forwards;
+    }
+    .sim-area {
+      fill: url(#sim-gradient);
+      opacity: 0.25;
+    }
+    .sim-dots circle {
+      fill: var(--idea, var(--accent));
+      stroke: rgba(255,255,255,0.8);
+      stroke-width: 1.2;
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+    @keyframes drawLine {
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 0.82; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+    .sim-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .metric-pill {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 10px;
+    }
+    .metric-pill .lab {
+      color: var(--text3);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .metric-pill .val {
+      font-family: var(--font-display);
+      font-size: 24px;
+      line-height: 1;
+      color: var(--idea, var(--accent));
+      margin-bottom: 4px;
+    }
+    .metric-pill .txt {
+      color: var(--text2);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .sim-steps {
+      display: grid;
+      gap: 8px;
+    }
+    .sim-step {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .sim-step .n {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--idea, var(--accent));
+      font-family: var(--font-mono);
+      font-size: 10px;
+      flex: 0 0 auto;
+    }
+
+    .idea-card {
+      border-radius: 24px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: linear-gradient(180deg, rgba(16,22,32,0.96), rgba(10,14,20,0.96));
+      box-shadow: var(--shadow);
+    }
+    .idea-card[data-accent="lime"] { --idea: var(--accent); }
+    .idea-card[data-accent="blue"] { --idea: var(--blue); }
+    .idea-card[data-accent="amber"] { --idea: var(--amber); }
+    .idea-card[data-accent="violet"] { --idea: var(--violet); }
+    .idea-card[data-accent="rose"] { --idea: var(--rose); }
+    .idea-head {
+      display: grid;
+      grid-template-columns: 54px 1.1fr 0.85fr 90px;
+      gap: 14px;
+      align-items: center;
+      padding: 18px 20px;
+      cursor: pointer;
+      border-top: 3px solid var(--idea);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    }
+    .idea-head::-webkit-details-marker { display: none; }
+    .idea-head { list-style: none; }
+    .idea-head:hover { background: rgba(255,255,255,0.04); }
+    .idea-rank {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1;
+      color: var(--idea);
+    }
+    .idea-name {
+      margin: 0 0 6px;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+    .idea-sub {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+    .idea-score {
+      justify-self: end;
+      text-align: right;
+    }
+    .idea-score .big {
+      font-family: var(--font-display);
+      font-size: 36px;
+      line-height: 0.95;
+    }
+    .idea-score .small {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text3);
+      margin-top: 5px;
+    }
+    .chev {
+      justify-self: end;
+      font-size: 20px;
+      color: var(--text3);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+    .idea-card[open] .chev {
+      transform: rotate(180deg);
+      color: var(--idea);
+    }
+    .idea-body {
+      padding: 0 20px 20px;
+      display: grid;
+      gap: 16px;
+    }
+    .idea-grid {
+      display: grid;
+      grid-template-columns: 1.03fr 0.97fr;
+      gap: 16px;
+    }
+    .idea-copy {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+    }
+    .idea-copy h4 {
+      margin: 0 0 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--idea);
+    }
+    .idea-copy p {
+      margin: 0;
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .idea-facts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .fact {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 14px;
+    }
+    .fact .label {
+      color: var(--text3);
+      font-size: 10px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 7px;
+    }
+    .fact .value {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .fact .value strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.05;
+      margin-bottom: 5px;
+    }
+    .bars {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 128px 1fr 36px;
+      gap: 10px;
+      align-items: center;
+    }
+    .bar-row span {
+      color: var(--text2);
+      font-size: 12px;
+    }
+    .bar-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .bar-track > i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--value, 50%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--idea), rgba(255,255,255,0.94));
+    }
+    .bar-row b {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 500;
+    }
+    .list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+    }
+    .list li {
+      display: flex;
+      gap: 10px;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .list li::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-top: 0.55em;
+      background: var(--idea);
+      box-shadow: 0 0 0 4px rgba(255,255,255,0.03);
+      flex: 0 0 auto;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text2);
+      font-size: 11px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .chip.hot {
+      border-color: rgba(198,242,91,0.18);
+      color: var(--accent);
+      background: rgba(198,242,91,0.08);
+    }
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .source-card {
+      display: block;
+      padding: 14px;
+      border-radius: 18px;
+      text-decoration: none;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .source-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(198,242,91,0.22);
+      background: rgba(255,255,255,0.045);
+    }
+    .source-name {
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 7px;
+    }
+    .source-desc {
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .runner-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .runner {
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.03);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .runner h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      line-height: 1.25;
+    }
+    .runner p {
+      margin: 0 0 14px;
+      color: var(--text2);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .foot {
+      padding: 22px 0 40px;
+      color: var(--text3);
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid,
+      .score-grid,
+      .idea-grid,
+      .grid-2,
+      .source-grid,
+      .runner-grid,
+      .case-intro-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+      .grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .board {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .case-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .idea-head {
+        grid-template-columns: 48px 1fr;
+      }
+      .idea-score,
+      .chev {
+        grid-column: 2;
+        justify-self: start;
+      }
+      .ranking-row {
+        grid-template-columns: 40px 1fr;
+      }
+      .ranking-row > :nth-child(3),
+      .ranking-row > :nth-child(4) {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap, .topbar-inner { width: min(100% - 18px, 1220px); }
+      .hero { padding-top: 34px; }
+      .hero-stats,
+      .grid-4,
+      .board,
+      .case-stats,
+      .idea-facts {
+        grid-template-columns: 1fr;
+      }
+      .case-bar {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .ranking-row,
+      .bar-row {
+        grid-template-columns: 1fr;
+      }
+      .score-block {
+        text-align: left;
+        justify-self: start;
+      }
+      .score-track {
+        margin-left: 0;
+      }
+      .case-top {
+        flex-direction: column;
+      }
+      .topnav { display: none; }
+      .hero-title { max-width: 100%; font-size: clamp(2.5rem, 12vw, 4.2rem); }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-copy">
+          <div class="brand-kicker">Startup intelligence</div>
+          <div class="brand-title">MENA Startup Demand Report - 2026</div>
+        </div>
+      </div>
+      <nav class="topnav">
+        <a href="#eagle">Eagle view</a>
+        <a href="#cases">Case studies</a>
+        <a href="#simulations">Simulations</a>
+        <a href="#usecases">Use cases</a>
+        <a href="#signals">Signals</a>
+        <a href="#ranking">Ranking</a>
+        <a href="#dossiers">Dossiers</a>
+        <a href="#sources">Sources</a>
+      </nav>
+      <div class="theme-controls">
+        <select class="theme-picker" id="paletteSelect" aria-label="Choose a color palette">
+          <option value="aurora">Aurora</option>
+          <option value="desert">Desert</option>
+          <option value="ocean">Ocean</option>
+          <option value="sunset">Sunset</option>
+          <option value="plum">Plum</option>
+          <option value="graphite">Graphite</option>
+        </select>
+        <button class="theme-toggle language-toggle" id="languageToggle" type="button" aria-pressed="false" aria-label="Switch language">
+          <span class="theme-toggle__icon" aria-hidden="true">AR</span>
+          <span class="theme-toggle__text">EN</span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false" aria-label="Toggle light and dark mode">
+          <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle__text">Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">MENA demand scan · more data · detailed feasibility</div>
+          <h1 class="hero-title">An <em>eagle view</em> and deep dives on the best startup ideas for MENA.</h1>
+          <p class="hero-copy">
+            This report ranks the most demand-rich startup opportunities for the Middle East and North Africa, then drills into the top bets with investor-style feasibility analysis. The focus is on what buyers will pay for now, which ideas can ship with a small team, and where regional execution has a genuine edge.
+          </p>
+          <div class="hero-actions">
+            <span class="pill hot"><strong>Top pick:</strong> AI-native B2B service companies</span>
+            <span class="pill"><strong>Best moat:</strong> compliance automation</span>
+            <span class="pill"><strong>Best operator fit:</strong> vertical SaaS</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h3>What the signal says</h3>
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="label">Buyer readiness</div>
+              <div class="value green">58%</div>
+              <div class="desc">UAE and KSA consumers have used GenAI tools, which lowers education cost for AI-first products.</div>
+            </div>
+            <div class="stat">
+              <div class="label">Enterprise pressure</div>
+              <div class="value blue">69%</div>
+              <div class="desc">Deloitte says 69% of regional organizations plan higher AI investment, which turns curiosity into budget momentum.</div>
+            </div>
+            <div class="stat">
+              <div class="label">Compliance urgency</div>
+              <div class="value amber">2 Aug 2026</div>
+              <div class="desc">The EU AI Act is fully applicable on this date, which creates a real deadline for governance tooling.</div>
+            </div>
+            <div class="stat">
+              <div class="label">Cost of failure</div>
+              <div class="value teal">SAR 27M</div>
+              <div class="desc">Average data-breach cost in the Middle East in 2025. Security and compliance are not abstract problems.</div>
+            </div>
+          </div>
+          <div class="hero-verdict">
+            <div class="kicker">Executive verdict</div>
+            <div class="headline">Build for outcomes, governance, or one broken workflow.</div>
+            <div class="copy">If you want speed, choose AI-native services. If you want defensibility, choose compliance automation. If you have direct operator access, choose vertical SaaS.</div>
+            <div class="mini-row">
+              <div class="mini"><span>Launch order</span><strong>UAE -> Saudi -> Qatar</strong></div>
+              <div class="mini"><span>Best first buyer</span><strong>CFO / risk / ops</strong></div>
+              <div class="mini"><span>Best margin shape</span><strong>Outcome-led + sticky data</strong></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">02 - simulated demand cases</div>
+          <h2 class="section-title">Three high-demand scenarios, modeled end to end</h2>
+        </div>
+        <div class="section-note">
+          These are not claimed customer wins. They are realistic, data-anchored simulations of what demand can look like once the right startup wedges itself into a painful workflow.
+        </div>
+      </div>
+      <div class="case-intro reveal">
+        <div class="case-intro-grid">
+          <div>
+            <div class="eyebrow-mini">Why this section exists</div>
+            <h3>Demand gets easier to believe when you can see the buyer, the trigger, the pilot, and the payoff.</h3>
+            <p>
+              The report is stronger when it shows how the opportunity turns into revenue. Below, each case study simulates a believable customer, a measurable trigger, and a first sale path. The numbers are not marketing fluff; they are decision aids built from the research above.
+            </p>
+          </div>
+          <div>
+            <div class="case-bars">
+              <div class="case-bar">
+                <span>AI-native services</span>
+                <div class="track"><i style="--value:96%"></i></div>
+                <b>96</b>
+              </div>
+              <div class="case-bar">
+                <span>Compliance automation</span>
+                <div class="track"><i style="--value:94%"></i></div>
+                <b>94</b>
+              </div>
+              <div class="case-bar">
+                <span>Vertical SaaS</span>
+                <div class="track"><i style="--value:88%"></i></div>
+                <b>88</b>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="caseStudyList" class="case-grid"></div>
+    </section>
+
+    <section class="section" id="simulations">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">03 - simulation lab</div>
+          <h2 class="section-title">Animated demand simulations</h2>
+        </div>
+        <div class="section-note">
+          These models are deliberately simple. They show how the market logic behaves when you turn the insights into a launch sequence, a revenue curve, or a compliance curve.
+        </div>
+      </div>
+
+      <div id="insightDeck" class="insight-grid"></div>
+
+      <div class="panel simulation-panel">
+        <h3 class="panel-title">Scenario models</h3>
+        <p class="panel-sub">Animated simulations for the three leading ideas. Each one turns the evidence into a plausible operating trajectory.</p>
+        <div id="simulationGrid" class="sim-grid"></div>
+      </div>
+    </section>
+
+    <section class="section" id="usecases">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">04 - use case atlas</div>
+          <h2 class="section-title">Where demand shows up first</h2>
+        </div>
+        <div class="section-note">
+          The strongest opportunities become obvious when they are translated into real workflows. This section maps the report into the concrete jobs MENA buyers already pay to solve.
+        </div>
+      </div>
+
+      <div class="usecase-intro reveal">
+        <div>
+          <div class="eyebrow-mini">Why this matters</div>
+          <h3>Demand is rarely generic. It appears as customer service, document work, onboarding, fraud review, dispatch, reporting, or sustainability analysis.</h3>
+        </div>
+        <p>
+          World Bank research says AI adoption in the region is still rare among smaller firms, with customer service and data analytics accounting for much of what is already happening. GSMA says MENA enterprises are investing heavily in smarter healthcare, safer transport, more efficient energy use, and stronger cybersecurity. That is the practical opening for startup founders.
+        </p>
+      </div>
+
+      <div id="usecaseAtlas" class="usecase-grid"></div>
+    </section>
+
+    <section class="section" id="eagle">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">05 - eagle view</div>
+          <h2 class="section-title">One-screen answer</h2>
+        </div>
+        <div class="section-note">
+          If you only remember one thing from the report, make it this: MENA is ready for products that convert AI into a paid outcome, not just another dashboard.
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h3 class="panel-title">Best overall startup bet</h3>
+          <p class="panel-sub">AI-native B2B service companies are the fastest route to revenue because the buyer already understands the outcome and the team can charge for work completed.</p>
+          <div class="chips">
+            <span class="chip hot">Fastest revenue</span>
+            <span class="chip">High willingness to pay</span>
+            <span class="chip">Low education cost</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Best moat play</h3>
+          <p class="panel-sub">Compliance automation has the cleanest urgency. The EU AI Act deadline, breach economics, and AI governance gaps all create a budget trigger, not just interest.</p>
+          <div class="chips">
+            <span class="chip hot">Deadline driven</span>
+            <span class="chip">Enterprise budgets</span>
+            <span class="chip">Trust moat</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Best operator play</h3>
+          <p class="panel-sub">Vertical SaaS wins if you have real access to one messy industry. The MENA wedge is still mobile-first, Arabic-aware, and built for under-digitized workflows.</p>
+          <div class="chips">
+            <span class="chip hot">Workflow depth</span>
+            <span class="chip">Localizable</span>
+            <span class="chip">Sticky once adopted</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-bottom: 0;">
+        <div class="board">
+          <div class="board-card">
+            <div class="kicker">Founder fit</div>
+            <div class="big">Service-led team</div>
+            <div class="body">Pick AI-native services if you know how to sell outcomes, manage quality, and move fast with a small team.</div>
+          </div>
+          <div class="board-card">
+            <div class="kicker">Regulated edge</div>
+            <div class="big">Security / compliance</div>
+            <div class="body">Pick governance tooling if you can sell to legal, risk, finance, or security buyers and survive longer sales cycles.</div>
+          </div>
+          <div class="board-card">
+            <div class="kicker">Operator edge</div>
+            <div class="big">Vertical workflow</div>
+            <div class="body">Pick vertical SaaS if you have domain access in construction, field service, logistics, clinics, or a similar fragmented market.</div>
+          </div>
+          <div class="board-card">
+            <div class="kicker">Launch order</div>
+            <div class="big">UAE -> KSA -> Qatar</div>
+            <div class="body">Start where purchasing power and digital adoption are already visible, then expand when the playbook is repeatable.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="signals">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">06 - market signals</div>
+          <h2 class="section-title">Current data that changes the answer</h2>
+        </div>
+        <div class="section-note">
+          These are the market signals that matter for the ranking, and they are the reason the top three ideas sit above the rest.
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="metric-card">
+          <div class="metric-icon">AI</div>
+          <h3>Consumer AI adoption is real</h3>
+          <p>Deloitte's Digital Consumer Trends 2025 says 58% of UAE and Saudi consumers have used GenAI tools, which means AI is already normal enough for product adoption to be faster than in many western markets.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">%</div>
+          <h3>Enterprise demand is high, execution is weak</h3>
+          <p>Over 80% of organizations in the Middle East feel pressure to adopt AI, 69% plan to increase AI investment, and many still lack the talent and capability to scale it. That gap is startup territory.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">$</div>
+          <h3>The cost of insecurity is large</h3>
+          <p>IBM's 2025 Middle East data-breach report puts the average cost at SAR 27 million. This makes security, evidence, and compliance software a budget item, not a nice-to-have.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">SME</div>
+          <h3>The market is fragmented enough to serve</h3>
+          <p>OECD says SMEs represent over 90% of enterprises in the MENA region. Fragmented markets are exactly where a focused vertical SaaS or service play can win.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">SK</div>
+          <h3>Skills demand is shifting toward AI</h3>
+          <p>World Bank research says nearly one in three online jobs in the region require at least one digital skill, and Saudi AI talent hiring was close to 29% of overall hiring in 2024.</p>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">S</div>
+          <h3>Reporting and sustainability are becoming automated</h3>
+          <p>Middle East C-suite sustainability research shows 56% use technology for external reporting and 82% use AI to advance sustainability goals, which keeps ESG automation on the radar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ranking">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">07 - ranking</div>
+          <h2 class="section-title">Scoreboard and comparison</h2>
+        </div>
+        <div class="section-note">
+          The model weights demand, timing, buildability, margin, and MENA execution fit. Scores are directional, but the ranking logic is intentionally opinionated.
+        </div>
+      </div>
+
+      <div class="score-grid">
+        <div class="panel">
+          <h3 class="panel-title">Demand score by idea</h3>
+          <p class="panel-sub">The top three dominate because they solve paid problems with a visible trigger and an easy initial wedge.</p>
+          <div class="chart-wrap large">
+            <canvas id="rankingChart"></canvas>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Competitive position</h3>
+          <p class="panel-sub">A radar chart makes the tradeoffs obvious: services lead on buildability, compliance leads on urgency, and vertical SaaS leads on workflow stickiness.</p>
+          <div class="chart-wrap large">
+            <canvas id="radarChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="section" style="padding-bottom: 0;">
+        <div class="panel">
+          <h3 class="panel-title">Ranked list</h3>
+          <p class="panel-sub">This is the same ranking in words. The deep dives below explain why the top three are the actual recommendation set.</p>
+          <div class="ranking-list" id="rankingList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="dossiers">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">08 - deep dive</div>
+          <h2 class="section-title">Top three feasibility studies</h2>
+        </div>
+        <div class="section-note">
+          Each dossier is built to answer the practical questions: who buys, why now, what to build first, how to sell it, and where the risks sit.
+        </div>
+      </div>
+
+      <div id="ideaList"></div>
+    </section>
+
+    <section class="section" id="watchlist">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">09 - watchlist</div>
+          <h2 class="section-title">Runner-ups worth tracking</h2>
+        </div>
+        <div class="section-note">
+          These are viable, but they are not the first thing I would build unless you have a special advantage.
+        </div>
+      </div>
+      <div class="runner-grid" id="runnerList"></div>
+    </section>
+
+    <section class="section" id="sources">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">10 - sources and method</div>
+          <h2 class="section-title">Where the data came from</h2>
+        </div>
+        <div class="section-note">
+          The report uses public market sources and current regulatory references. It also corrects the AI Act timing language so it matches the official EU timeline.
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3 class="panel-title">Methodology</h3>
+          <p class="panel-sub">Scores were built from five dimensions: demand pressure, timing, buildability, margin potential, and MENA execution fit.</p>
+          <div class="idea-facts">
+            <div class="fact">
+              <div class="label">Demand pressure</div>
+              <div class="value">Is there a real buyer pain or regulatory deadline?</div>
+            </div>
+            <div class="fact">
+              <div class="label">Timing</div>
+              <div class="value">Is the market primed right now, not in theory?</div>
+            </div>
+            <div class="fact">
+              <div class="label">Buildability</div>
+              <div class="value">Can a small team ship an MVP within a quarter?</div>
+            </div>
+            <div class="fact">
+              <div class="label">Execution fit</div>
+              <div class="value">Does the idea match MENA buying patterns and channel reality?</div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <h3 class="panel-title">Key citations</h3>
+          <p class="panel-sub">The links below are the sources that moved the ranking most.</p>
+          <div class="source-grid" id="sourceGrid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    MENA Startup Demand Report - 2026. Built from public sources and the seed report in this folder.
+  </footer>
+
+  <script>
+    const sourceData = {
+      dct2025: {
+        name: "Deloitte Digital Consumer Trends 2025",
+        url: "https://www.deloitte.com/middle-east/en/about/press-room/deloitte-digital-consumer-trends-2025-report-reveals-ai-adoption-surge-social-commerce-boom-and-changing-digital-behaviors-in-the-uaeand-ksa.html",
+        desc: "58% of UAE/KSA consumers had used GenAI tools. This is the cleanest consumer-side proof that AI has become normal enough to support direct product adoption."
+      },
+      stateAI: {
+        name: "Deloitte State of AI in the Middle East",
+        url: "https://www.deloitte.com/middle-east/en/services/consulting/perspectives/state-of-ai-in-the-middle-east.html",
+        desc: "Over 80% of organizations feel intense pressure to adopt AI, while many still struggle with the talent and technology needed to scale."
+      },
+      deloitte2026AI: {
+        name: "Deloitte 2026 AI Predictions",
+        url: "https://www.deloitte.com/middle-east/en/services/consulting/perspectives/2026-ai-predictions-shaping-the-middle-east.html",
+        desc: "69% of surveyed Middle East organizations plan to increase AI investment, which turns AI interest into a budget signal."
+      },
+      gccGenAI2026: {
+        name: "Deloitte GCC GenAI Adoption 2026",
+        url: "https://www.deloitte.com/middle-east/en/about/press-room/gcc-leaders-accelerate-genai-adoption-in-tax-finance-and-legal-functions.html",
+        desc: "Non-adoption in GCC tax, finance, and legal fell from 52% in 2024 to 29% in 2025, while only 9% are scaling solutions."
+      },
+      aiAct: {
+        name: "European Commission AI Act",
+        url: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai",
+        desc: "The AI Act entered into force on 1 August 2024 and is fully applicable on 2 August 2026. That date matters for every compliance-first startup."
+      },
+      aiActFaq: {
+        name: "EC AI Act FAQ",
+        url: "https://digital-strategy.ec.europa.eu/en/faqs/navigating-ai-act",
+        desc: "Official FAQ confirming the 2 August 2026 application date and the staggered timeline around it."
+      },
+      ibmBreach: {
+        name: "IBM Cost of a Data Breach 2025 - Middle East",
+        url: "https://mea.newsroom.ibm.com/codb-me-findings-2025?lnk=hpls1ae",
+        desc: "Average breach cost in the Middle East reached SAR 27 million in 2025. Security and governance software has a direct financial ROI."
+      },
+      oecdMena: {
+        name: "OECD MENA Business Advisory Board 2025",
+        url: "https://www.oecd.org/en/events/2025/10/mena-oecd-business-advisory-board-2025.html",
+        desc: "SMEs represent over 90% of enterprises in MENA. That is the core market logic behind vertical SaaS and SME-focused automation."
+      },
+      worldBankSkills: {
+        name: "World Bank - Level Up MENA",
+        url: "https://blogs.worldbank.org/en/arabvoices/level-up-mena-how-digital-education-and-skills-are-powering-the-the-next-generation-of-jobs",
+        desc: "Nearly one in three jobs advertised online in MENA require at least one digital skill, and Saudi AI talent hiring was close to 29% of overall hiring in 2024."
+      },
+      worldBankAI: {
+        name: "World Bank - AI Foundations 2025",
+        url: "https://www.worldbank.org/en/publication/dptr2025-ai-foundations",
+        desc: "AI adoption is uneven and localizing AI for practical, mobile-first use cases is a better path than chasing abstract frontier tech."
+      },
+      worldBankMenaAIAdoption: {
+        name: "World Bank - AI Adoption in MENAAP",
+        url: "https://thedocs.worldbank.org/en/doc/e07a6825455ab28afc1867ec00482546-0280032025/original/87-udomsaph20250920-MENAAP.pdf",
+        desc: "AI adoption remains rare among small businesses, with customer service and data analytics accounting for much of the observed use."
+      },
+      sustainability: {
+        name: "Deloitte C-suite Sustainability Report 2025",
+        url: "https://www.deloitte.com/middle-east/en/issues/climate/c-suite-sustainability-report.html",
+        desc: "In the Middle East, 56% report using technology for external sustainability reporting and 82% report using AI to advance sustainability goals."
+      },
+      wefSustainableFinance: {
+        name: "WEF - AI and Sustainable Finance in MENA",
+        url: "https://www.weforum.org/stories/2025/10/could-ai-help-the-middle-east-and-north-africa-unlock-200-billion-in-sustainable-finance-by-2030/",
+        desc: "AI can scan market developments, evaluate them against sustainable-finance criteria, and surface organizations that may need financing."
+      },
+      wefBankingAI: {
+        name: "WEF - Middle Eastern Banks AI Makeover",
+        url: "https://www.weforum.org/stories/2025/02/middle-eastern-banks-are-set-for-an-ai-makeover/",
+        desc: "Traditional and agentic AI can improve fraud detection, customer experience, onboarding, and product design in regional banks."
+      },
+      deloitteBankingAI: {
+        name: "Deloitte - AI Adoption in Financial Institutions",
+        url: "https://www.deloitte.com/middle-east/en/services/consulting/perspectives/ai-adoption-in-financial-institutions-balancing-growth-and-governance",
+        desc: "Fraud detection and customer experience are the most common first AI use cases in banks and insurers, with governance gaps still holding back scale."
+      },
+      gsmaMena2025: {
+        name: "GSMA - MENA Enterprise Digital Transformation 2025",
+        url: "https://www.gsma.com/newsroom/press-release/mena-emerges-as-global-leader-in-enterprise-digital-transformation-new-gsma-report-finds/",
+        desc: "MENA enterprises are investing in smarter healthcare, safer transport, more efficient energy use, and stronger cybersecurity."
+      },
+      gsmaEnterprise2024: {
+        name: "GSMA Intelligence - Enterprise Digital Transformation",
+        url: "https://www.gsma.com/newsroom/?p=23037",
+        desc: "Healthcare and utilities are prioritizing AI and cybersecurity; transport and logistics are also strong use-case clusters."
+      },
+      uaeAI: {
+        name: "UAE AI Strategy 2031",
+        url: "https://ai.gov.ae/strategy/",
+        desc: "The UAE has framed AI as a national priority and infrastructure launchpad. It is one of the best early markets for AI-first startups."
+      },
+      sdaia: {
+        name: "Saudi AI Adoption Framework 2024",
+        url: "https://sdaia.gov.sa/en/SDAIA/about/Files/AIAdoptionFramework.pdf",
+        desc: "Saudi Arabia has published an AI adoption framework, reinforcing the country's regulatory and buyer readiness for AI products."
+      },
+      worldBankDigital: {
+        name: "World Bank - Digital Upside in MENA",
+        url: "https://www.worldbank.org/en/region/mena/publication/the-upside-of-digital-for-the-middle-east-and-north-africa",
+        desc: "The World Bank argues that full digitalization could raise GDP per capita by more than 40%, showing how much room remains for product-led digitization."
+      }
+    };
+    window.sourceData = sourceData;
+
+    const ideas = [
+      {
+        rank: 1,
+        title: "AI-native B2B service companies",
+        chartLabel: "AI-native services",
+        accent: "lime",
+        score: 95,
+        subtitle: "Sell the outcome, not the tool. Replace repetitive professional services with AI-delivered work backed by human QA.",
+        thesis: "This is the best starter business in MENA because buyers already pay for outcomes in accounting, tax, compliance, legal review, procurement, and back-office operations. AI improves delivery speed and margin without forcing the customer to change behavior.",
+        whyNow: "Deloitte says 58% of UAE/KSA consumers have already used GenAI and more than 80% of organizations feel pressure to adopt AI. In GCC tax, finance, and legal functions, non-adoption fell from 52% to 29% in one year, but only 9% are scaling. That means people know the category, but the market is still early enough to win with a focused offer.",
+        marketSignal: "The buyer already understands the pain and the promise. That lowers sales friction and shortens the time to revenue.",
+        customer: "Mid-market CFOs, founders, operations leaders, and regulated-service buyers who need work done, not software managed.",
+        problem: "Teams are drowning in repetitive work that is too expensive for humans and too sensitive to hand to a generic AI tool without safeguards.",
+        mvp: "Pick one narrow workflow, build human-in-the-loop quality control, and sell a fixed deliverable. The first product should feel like a service with software leverage, not a pure SaaS platform.",
+        pricing: "Outcome-based pricing or a monthly retainer. Early contracts can live in the low thousands of dollars per client per month if the service displaces agency or specialist labor.",
+        gtm: "Founder-led outbound, referrals from boutique firms, and partnerships with accounting, legal, or operations advisors. English and Arabic support matter because trust is part of the sale.",
+        moat: "The moat is process depth and trust, not model novelty. You win by owning the workflow, quality gate, and delivery SLA.",
+        unit: "High gross margin once QA and workflow templates stabilize; very low CAC if you can land a niche and keep the relationship sticky.",
+        competition: [
+          { name: "Big consulting and advisory firms", gap: "Strong trust, but slow and expensive. Their model is built around hours, not leverage.", moat: "Deliver the finished output in days, not weeks." },
+          { name: "Generic SaaS tools", gap: "They still leave the work to the customer. The customer has to operate the software.", moat: "Sell the completed outcome and own the last mile." },
+          { name: "Freelancers and marketplaces", gap: "Useful for flexibility, but inconsistent quality and no operating system around delivery.", moat: "Offer consistent throughput and a real SLA." }
+        ],
+        risks: [
+          "Liability if output is wrong in a regulated workflow.",
+          "The team needs actual domain expertise, not just prompt craft.",
+          "Quality assurance cannot be skipped; it is the first job of the product."
+        ],
+        mitigations: "Start with a narrow workflow, keep scope explicit, require human review where needed, and expand only after you have a repeatable QA pattern and clean logs.",
+        launch90day: "Sign 5 design partners, launch 1 paid pilot workflow, document every edge case, and turn the manual review layer into a product feature rather than hidden labor.",
+        sources: ["dct2025", "stateAI", "gccGenAI2026", "worldBankSkills"],
+        scoreBreakdown: { Demand: 96, Timing: 95, Buildability: 88, Margin: 91, Moat: 82 },
+        scoreNotes: "Fastest path to revenue; best for bootstrapped or service-led founders."
+      },
+      {
+        rank: 2,
+        title: "AI-driven cybersecurity and compliance automation",
+        chartLabel: "Compliance AI",
+        accent: "blue",
+        score: 92,
+        subtitle: "Turn regulatory deadlines and security risk into a product with hard ROI.",
+        thesis: "Compliance is one of the few categories where demand is created by deadlines, audit pressure, and breach economics. If you can help companies prove control, collect evidence, and stay ready for audits, you get a very clear value proposition.",
+        whyNow: "The EU AI Act entered into force on 1 August 2024 and is fully applicable on 2 August 2026, so governance tooling is no longer theoretical. IBM's 2025 report says the average Middle East breach cost is SAR 27 million, and global AI-incident data shows that most organizations with AI-related security incidents lacked proper controls. That makes security and AI governance a board-level purchase.",
+        marketSignal: "A deadline plus a visible cost of failure is the strongest kind of buying trigger.",
+        customer: "GCC mid-market companies, regulated businesses, software vendors, financial services, and any firm selling into Europe that needs evidence, traceability, and policy control.",
+        problem: "Teams know they need compliance, but they are using a patchwork of spreadsheets, consultants, and disconnected point tools to get there.",
+        mvp: "Start with one regulation or one pain point, such as AI inventory tracking, evidence collection, policy generation, or audit-ready control mapping. Do not try to cover every framework on day one.",
+        pricing: "Subscription plus implementation fee. The product should be meaningfully cheaper than manual consultants and faster than heavy GRC software, while still looking credible to risk teams.",
+        gtm: "Sell into risk, security, legal, and finance. A strong wedge is Europe-linked GCC firms, banks, fintechs, and enterprise software vendors that need AI governance before procurement or sales cycles can continue.",
+        moat: "Moat comes from audit history, workflow depth, and region-specific framework coverage. Once the data trail is inside the product, switching costs rise quickly.",
+        unit: "Mid-market ACVs with a strong expansion path. The key is to stay narrow enough to ship fast and broad enough to become the system of record.",
+        competition: [
+          { name: "Vanta and Drata style platforms", gap: "Strong brand recognition, but the regional and framework-specific opening is still real.", moat: "Own a MENA-first or AI-Act-first wedge." },
+          { name: "Manual audits and consultants", gap: "Expensive and periodic. They do not provide continuous readiness or a live audit trail.", moat: "Make readiness continuous and evidence automatic." },
+          { name: "Generic GRC suites", gap: "Too heavy and too broad for early-stage or mid-market buyers.", moat: "Start narrow and be faster to deploy." }
+        ],
+        risks: [
+          "Regulations change and product scope can drift.",
+          "Buyers expect high trust and strong controls from day one.",
+          "Sales cycles involve security, legal, finance, and management."
+        ],
+        mitigations: "Pick one framework, keep an immutable audit trail, and ship product with legal review baked in. Make the system explain itself rather than forcing the buyer to trust black-box outputs.",
+        launch90day: "Launch a single compliance module, sign 3 pilot customers with Europe-linked obligations, and prove that evidence collection can be automated without becoming a services company.",
+        sources: ["aiAct", "aiActFaq", "ibmBreach", "stateAI", "gccGenAI2026"],
+        scoreBreakdown: { Demand: 92, Timing: 96, Buildability: 74, Margin: 88, Moat: 88 },
+        scoreNotes: "Best moat and best regulatory urgency."
+      },
+      {
+        rank: 3,
+        title: "AI-native vertical SaaS for under-digitized industries",
+        chartLabel: "Vertical SaaS",
+        accent: "amber",
+        score: 88,
+        subtitle: "Build for one messy industry and replace a workflow everyone hates.",
+        thesis: "Vertical SaaS works in MENA when the industry is fragmented, manual, and operationally painful. The startup wins by making one workflow simpler, faster, and more visible rather than by building a generic platform.",
+        whyNow: "OECD says SMEs represent over 90% of enterprises in MENA, and World Bank research shows the region still has a large digital skills gap. Nearly one in three online job postings in MENA require a digital skill, and Saudi AI talent hiring reached roughly 29% of overall hiring in 2024. That means the market has demand, but workflows are still messy enough for a new product to matter.",
+        marketSignal: "The market is large, fragmented, and still under-served, which is exactly where vertical software can win early.",
+        customer: "Small and mid-sized operators in construction, field services, logistics, clinics, maintenance, transport, and similar sectors where operations happen on phones, paper, and WhatsApp.",
+        problem: "Existing tools are either too generic or too heavy, while many teams still run on spreadsheets, calls, and manual follow-up.",
+        mvp: "Choose one vertical and one workflow: quoting, scheduling, dispatch, invoicing, inspection, or job tracking. Make it mobile-first, Arabic-friendly if needed, and resilient in the field.",
+        pricing: "Affordable monthly pricing that a small operator can understand quickly. The product should become sticky through workflow depth and data history, not through enterprise contract complexity.",
+        gtm: "Local sales, demos on site, referrals from operators, and migration help matter. A founder with real domain access is far more important here than a generic growth playbook.",
+        moat: "The moat is industry knowledge and workflow depth. The more the product learns the sector's rules, the harder it is to replace.",
+        unit: "Good gross margins once implementation is standardized; higher churn risk if migration is painful, so onboarding is part of the product.",
+        competition: [
+          { name: "Legacy vertical software", gap: "Often powerful but complex, expensive, and built for larger customers.", moat: "Win on simplicity, mobile UX, and fast onboarding." },
+          { name: "Horizontal SaaS", gap: "Does not map to industry-specific edge cases or field conditions.", moat: "Own the exact workflow, not a generic one." },
+          { name: "Manual operations", gap: "Still common, but easy to improve even with a simple digital product.", moat: "Be the first truly usable software for the team." }
+        ],
+        risks: [
+          "You need real domain expertise or a cofounder who has it.",
+          "Migration and data import can break adoption.",
+          "Field users need mobile-first and sometimes offline-friendly UX."
+        ],
+        mitigations: "Choose one vertical, map the actual workflow from the ground up, and make the first release solve a single painful daily task. Add Arabic, offline, and low-friction onboarding as soon as the core workflow works.",
+        launch90day: "Interview 20 operators in one vertical, pick one workflow with repeated pain, launch a mobile MVP, and win the first three customers through founder-led sales.",
+        sources: ["oecdMena", "worldBankSkills", "worldBankDigital", "worldBankAI"],
+        scoreBreakdown: { Demand: 88, Timing: 86, Buildability: 78, Margin: 84, Moat: 84 },
+        scoreNotes: "Best option when you have sector access and can live with a slower go-to-market."
+      },
+      {
+        rank: 4,
+        title: "Agentic AI workflow automation for SMEs",
+        chartLabel: "Agentic AI",
+        accent: "violet",
+        score: 80,
+        subtitle: "Promising, but crowded and easy to imitate without a sharp niche.",
+        thesis: "AI agents can automate pieces of sales, support, finance, and onboarding, but the category is crowded and the failure modes are obvious. It becomes interesting only when anchored to a very specific workflow and customer segment.",
+        note: "Deloitte says organizations are under pressure to adopt AI, but the enterprise gap is still about implementation, not interest.",
+        fit: "Best if you already own distribution into one niche or can bundle the agent into an existing workflow product.",
+        colorTag: "Crowded market"
+      },
+      {
+        rank: 5,
+        title: "Climate and ESG compliance automation",
+        chartLabel: "Climate ESG",
+        accent: "rose",
+        score: 75,
+        subtitle: "Real compliance pressure, but less immediate in MENA than AI governance or core operations.",
+        thesis: "ESG reporting is moving from a nice-to-have to a reporting obligation for many firms with EU exposure, and the Middle East has already started using technology and AI to support sustainability work.",
+        note: "This is a good expansion path once you already sell compliance or finance software into the same customer base.",
+        fit: "More compelling if you already have customers in finance, industrials, energy, logistics, or export-heavy sectors.",
+        colorTag: "Expansion play"
+      },
+      {
+        rank: 6,
+        title: "Semiconductor supply-chain intelligence",
+        chartLabel: "Semiconductors",
+        accent: "blue",
+        score: 72,
+        subtitle: "Very attractive in theory, but longer sales cycles and deep domain complexity make it a later-stage play.",
+        thesis: "AI-era chip supply chains are bottlenecked, geopolitically sensitive, and expensive, but the customer set is small and the sales process is long. It is more of a high-conviction niche than a broad startup bet.",
+        note: "Interesting if you have direct procurement or semiconductor relationships, but not the easiest first startup in MENA.",
+        fit: "A niche industrial-data play for founders with deep supply-chain access."
+      }
+    ];
+
+    const sourceKeys = [
+      "dct2025",
+      "stateAI",
+      "deloitte2026AI",
+      "gccGenAI2026",
+      "aiAct",
+      "aiActFaq",
+      "ibmBreach",
+      "oecdMena",
+      "worldBankSkills",
+      "worldBankDigital",
+      "worldBankAI",
+      "worldBankMenaAIAdoption",
+      "sustainability",
+      "wefSustainableFinance",
+      "wefBankingAI",
+      "deloitteBankingAI",
+      "gsmaMena2025",
+      "gsmaEnterprise2024",
+      "uaeAI",
+      "sdaia"
+    ];
+
+    const caseStudies = [
+      {
+        accent: "lime",
+        title: "Managed AI services for a GCC finance team",
+        kicker: "Case study A",
+        scenario: "A mid-market UAE manufacturer wants invoice review, monthly close support, and policy drafting without hiring another back-office team.",
+        buyer: "CFO and finance director",
+        trigger: "58% consumer GenAI usage and 69% planned AI investment make the category familiar, but buyers still want a trusted outcome rather than a raw tool.",
+        stats: [
+          { value: "14 days", label: "pilot setup", text: "from discovery to the first paid workflow" },
+          { value: "32h", label: "hours saved / week", text: "on review and classification work" },
+          { value: "6-8 weeks", label: "payback", text: "from first workflow to measurable ROI" },
+          { value: "70%+", label: "gross margin", text: "after repeatable QA and process design" }
+        ],
+        steps: [
+          { title: "Map one painful workflow", text: "Start with invoice review, vendor onboarding, or policy generation, not a giant back-office transformation." },
+          { title: "Attach human QA", text: "Keep the first release accountable by having a person approve the output before it reaches the customer." },
+          { title: "Package the output", text: "Sell the finished deliverable with a fixed SLA so the buyer understands exactly what they are purchasing." },
+          { title: "Expand the account", text: "After the first workflow works, expand into adjacent finance or compliance work where trust already exists." }
+        ],
+        bars: {
+          "Buyer urgency": 94,
+          "Workflow fit": 96,
+          "Margin potential": 91,
+          "Repeatability": 88
+        },
+        sources: ["dct2025", "stateAI", "deloitte2026AI", "gccGenAI2026"],
+        note: "Best for service-led founders who can sell outcomes and manage quality."
+      },
+      {
+        accent: "blue",
+        title: "Compliance automation for a Europe-linked SaaS vendor",
+        kicker: "Case study B",
+        scenario: "A UAE software company selling into Europe needs AI governance, evidence collection, and policy control before procurement can keep moving.",
+        buyer: "Risk, legal, and compliance teams",
+        trigger: "The EU AI Act is fully applicable on 2 August 2026, and IBM's Middle East breach figure of SAR 27 million turns compliance into a hard financial decision.",
+        stats: [
+          { value: "21 days", label: "pilot setup", text: "to get one framework live" },
+          { value: "70%+", label: "audit prep reduction", text: "when evidence collection becomes continuous" },
+          { value: "$25k-50k", label: "consultant spend avoided", text: "on manual audit preparation" },
+          { value: "2 Aug 2026", label: "deadline", text: "the application date that drives urgency" }
+        ],
+        steps: [
+          { title: "Pick one framework", text: "Choose AI Act readiness or one compliance workflow instead of bundling everything into a generic GRC suite." },
+          { title: "Collect evidence automatically", text: "Connect to the existing stack and build an evidence trail that becomes more valuable every week." },
+          { title: "Generate the pack", text: "Turn the live data into audit-ready reports, policies, and decision logs." },
+          { title: "Land expansion", text: "Once the governance layer is trusted, expand to SOC 2, ISO, or adjacent compliance frameworks." }
+        ],
+        bars: {
+          "Urgency": 97,
+          "Moat": 94,
+          "Budget fit": 87,
+          "Repeatability": 83
+        },
+        sources: ["aiAct", "aiActFaq", "ibmBreach", "stateAI"],
+        note: "Best for founders who can sell into risk, legal, and security."
+      },
+      {
+        accent: "amber",
+        title: "Vertical SaaS for a field-services operator",
+        kicker: "Case study C",
+        scenario: "A Riyadh HVAC or maintenance company still coordinates work through calls, WhatsApp, and spreadsheets, which creates missed appointments and slow billing.",
+        buyer: "Owner, ops manager, or dispatcher",
+        trigger: "SMEs account for more than 90% of MENA enterprises, and World Bank data shows that digital skills demand is rising fast, which makes a mobile-first workflow product more viable than before.",
+        stats: [
+          { value: "30 days", label: "pilot setup", text: "to launch a field workflow MVP" },
+          { value: "15-20%", label: "fewer no-shows", text: "when scheduling and reminders are systemized" },
+          { value: "3x faster", label: "invoice flow", text: "when jobs are captured digitally at the source" },
+          { value: "90%+", label: "SME base", text: "the enterprise share that keeps the market fragmented" }
+        ],
+        steps: [
+          { title: "Map the field workflow", text: "Observe how jobs are quoted, scheduled, completed, and invoiced in the real world." },
+          { title: "Ship mobile first", text: "The first version must work on phones, in Arabic if needed, and in a messy field environment." },
+          { title: "Capture payment friction", text: "Turn job completion into invoice creation, reminders, and payment follow-up." },
+          { title: "Add local rules", text: "Layer in region-specific pricing, language, and operational constraints after the first workflow works." }
+        ],
+        bars: {
+          "Fragmentation": 93,
+          "Stickiness": 89,
+          "Mobile fit": 92,
+          "Margin": 84
+        },
+        sources: ["oecdMena", "worldBankSkills", "worldBankDigital", "worldBankAI"],
+        note: "Best for founders with real sector access and field-sales instincts."
+      }
+    ];
+
+    function caseStudyHTML(cs) {
+      const sourceChips = cs.sources.map(s => {
+        const src = sourceData[s];
+        return `<a class="chip hot" href="${src.url}" target="_blank" rel="noreferrer">${src.name}</a>`;
+      }).join("");
+      const statHTML = cs.stats.map(item => `
+        <div class="case-stat">
+          <div class="lab">${item.label}</div>
+          <div class="num">${item.value}</div>
+          <div class="txt">${item.text}</div>
+        </div>
+      `).join("");
+      const stepsHTML = cs.steps.map((step, idx) => `
+        <div class="case-step">
+          <div class="dot">${idx + 1}</div>
+          <div class="txt">
+            <strong>${step.title}</strong>
+            <span>${step.text}</span>
+          </div>
+        </div>
+      `).join("");
+      const barsHTML = Object.entries(cs.bars).map(([label, value]) => `
+        <div class="case-bar">
+          <span>${label}</span>
+          <div class="track"><i style="--value:${value}%"></i></div>
+          <b>${value}</b>
+        </div>
+      `).join("");
+      return `
+        <article class="case-card reveal" data-accent="${cs.accent}">
+          <div class="case-top">
+            <div>
+              <div class="case-badge">${cs.kicker}</div>
+              <h3>${cs.title}</h3>
+              <p>${cs.scenario}</p>
+            </div>
+            <div class="case-badge">Simulated</div>
+          </div>
+          <div class="case-copy"><strong style="color:var(--text);">Buyer:</strong> ${cs.buyer}<br><strong style="color:var(--text);">Trigger:</strong> ${cs.trigger}</div>
+          <div class="case-stats">${statHTML}</div>
+          <div class="case-timeline">${stepsHTML}</div>
+          <div class="case-bars">${barsHTML}</div>
+          <div class="case-foot">
+            <span class="note">${cs.note}</span>
+            ${sourceChips}
+          </div>
+        </article>
+      `;
+    }
+
+    function chips(items) {
+      return `<div class="chips">${items.map(i => `<span class="chip ${i.hot ? 'hot' : ''}">${i.label}</span>`).join('')}</div>`;
+    }
+
+    function barRows(metrics) {
+      return Object.entries(metrics).map(([label, value]) => `
+        <div class="bar-row">
+          <span>${label}</span>
+          <div class="bar-track"><i style="--value:${value}%"></i></div>
+          <b>${value}</b>
+        </div>
+      `).join("");
+    }
+
+    function rankingRowHTML(idea) {
+      return `
+        <div class="ranking-row">
+          <div class="rank-num">${String(idea.rank).padStart(2, '0')}</div>
+          <div>
+            <div class="rank-title">${idea.title}</div>
+            <div class="rank-meta">${idea.subtitle}</div>
+            <div class="rank-note">${idea.scoreNotes || idea.note || idea.thesis}</div>
+          </div>
+          <div class="rank-note">${idea.thesis}</div>
+          <div class="score-block">
+            <div class="value">${idea.score}</div>
+            <div class="score-track"><i style="--value:${idea.score}%"></i></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function dossierHTML(idea) {
+      const sourceChips = idea.sources.map(s => {
+        const src = sourceData[s];
+        return `<a class="chip hot" href="${src.url}" target="_blank" rel="noreferrer">${src.name}</a>`;
+      }).join("");
+
+      const competitionHTML = idea.competition ? idea.competition.map(c => `
+        <div class="fact">
+          <div class="label">${c.name}</div>
+          <div class="value">${c.gap}<br><br><strong style="font-size:14px;font-family:var(--font-body);display:block;line-height:1.6;color:var(--text2);">Moat:</strong> ${c.moat}</div>
+        </div>
+      `).join("") : "";
+
+      const riskHTML = idea.risks ? idea.risks.map(r => `<li>${r}</li>`).join("") : "";
+
+      return `
+        <details class="idea-card" data-accent="${idea.accent}" ${idea.rank === 1 ? "open" : ""}>
+          <summary class="idea-head">
+            <div class="idea-rank">${String(idea.rank).padStart(2, '0')}</div>
+            <div>
+              <h3 class="idea-name">${idea.title}</h3>
+              <div class="idea-sub">${idea.subtitle}</div>
+              <div class="chips" style="margin-top:10px;">
+                <span class="chip hot">${idea.rank <= 3 ? 'Top tier' : 'Watchlist'}</span>
+                <span class="chip">Score ${idea.score}/100</span>
+                <span class="chip">${idea.fit || idea.scoreNotes}</span>
+              </div>
+            </div>
+            <div class="idea-score">
+              <div class="big">${idea.score}</div>
+              <div class="small">Demand score / 100</div>
+            </div>
+            <div class="chev">▾</div>
+          </summary>
+          <div class="idea-body">
+            <div class="idea-grid">
+              <div class="idea-copy">
+                <h4>Why this matters</h4>
+                <p>${idea.thesis}</p>
+                <div class="chips" style="margin-top:12px;">${sourceChips}</div>
+              </div>
+              <div class="idea-copy">
+                <h4>Why now</h4>
+                <p>${idea.whyNow || idea.note || idea.marketSignal}</p>
+              </div>
+            </div>
+
+            <div class="idea-grid">
+              <div class="idea-copy">
+                <h4>Market snapshot</h4>
+                <div class="idea-facts">
+                  <div class="fact">
+                    <div class="label">Target customer</div>
+                    <div class="value">${idea.customer}</div>
+                  </div>
+                  <div class="fact">
+                    <div class="label">Problem to solve</div>
+                    <div class="value">${idea.problem || idea.marketSignal}</div>
+                  </div>
+                  <div class="fact">
+                    <div class="label">MVP scope</div>
+                    <div class="value">${idea.mvp || idea.fit}</div>
+                  </div>
+                  <div class="fact">
+                    <div class="label">Pricing model</div>
+                    <div class="value">${idea.pricing || "Subscription with implementation fee."}</div>
+                  </div>
+                  <div class="fact">
+                    <div class="label">GTM motion</div>
+                    <div class="value">${idea.gtm || idea.fit}</div>
+                  </div>
+                  <div class="fact">
+                    <div class="label">Unit economics</div>
+                    <div class="value">${idea.unit || "Strong economics once onboarding and QA are standardized."}</div>
+                  </div>
+                </div>
+              </div>
+              <div class="idea-copy">
+                <h4>Feasibility score mix</h4>
+                <div class="bars">${barRows(idea.scoreBreakdown || { Demand: 80, Timing: 80, Buildability: 80, Margin: 80, Moat: 80 })}</div>
+              </div>
+            </div>
+
+            <div class="idea-grid">
+              <div class="idea-copy">
+                <h4>Competitive opening</h4>
+                <div class="idea-facts">
+                  ${competitionHTML}
+                </div>
+              </div>
+              <div class="idea-copy">
+                <h4>Risks and mitigation</h4>
+                <ul class="list">${riskHTML}</ul>
+                <div class="fact" style="margin-top:14px;">
+                  <div class="label">Mitigation</div>
+                  <div class="value">${idea.mitigations || "Narrow the scope, build trust through logs, and keep the first use case small enough to control."}</div>
+                </div>
+                <div class="fact" style="margin-top:12px;">
+                  <div class="label">90-day launch plan</div>
+                  <div class="value">${idea.launch90day || "Validate the wedge, ship a pilot, and turn the first manual processes into product primitives."}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </details>
+      `;
+    }
+
+    function runnerHTML(idea) {
+      return `
+        <article class="runner">
+          <div class="chips" style="margin-bottom:12px;">
+            <span class="chip hot">${String(idea.rank).padStart(2, '0')}</span>
+            <span class="chip">${idea.colorTag || 'Watchlist'}</span>
+          </div>
+          <h3>${idea.title}</h3>
+          <p>${idea.thesis}</p>
+          <div class="chips">
+            <span class="chip hot">Score ${idea.score}/100</span>
+            <span class="chip">${idea.fit || "Interesting, but not first priority."}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    document.getElementById("rankingList").innerHTML = ideas.map(rankingRowHTML).join("");
+    document.getElementById("ideaList").innerHTML = ideas.slice(0, 3).map(dossierHTML).join("");
+    document.getElementById("runnerList").innerHTML = ideas.slice(3).map(runnerHTML).join("");
+    document.getElementById("caseStudyList").innerHTML = caseStudies.map(caseStudyHTML).join("");
+
+    const sourceGrid = document.getElementById("sourceGrid");
+    sourceGrid.innerHTML = sourceKeys.map(key => {
+      const src = sourceData[key];
+      return `
+        <a class="source-card" href="${src.url}" target="_blank" rel="noreferrer">
+          <div class="source-name">${src.name}</div>
+          <div class="source-desc">${src.desc}</div>
+        </a>
+      `;
+    }).join("");
+
+    const revealTargets = Array.from(new Set([
+      ...document.querySelectorAll(".panel"),
+      ...document.querySelectorAll(".metric-card"),
+      ...document.querySelectorAll(".board-card"),
+      ...document.querySelectorAll(".runner"),
+      ...document.querySelectorAll(".source-card"),
+      ...document.querySelectorAll(".idea-card"),
+      ...document.querySelectorAll(".case-card"),
+      ...document.querySelectorAll(".case-intro")
+    ]));
+    revealTargets.forEach((el, index) => {
+      el.classList.add("reveal");
+      el.style.setProperty("--delay", `${Math.min(index * 35, 280)}ms`);
+    });
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach((el) => io.observe(el));
+    requestAnimationFrame(() => {
+      revealTargets.forEach((el) => el.classList.add("visible"));
+    });
+
+    const rankingCtx = document.getElementById("rankingChart");
+    const rankingChart = new Chart(rankingCtx, {
+      type: "bar",
+      data: {
+        labels: ideas.map(i => i.chartLabel || i.title),
+        datasets: [{
+          label: "Demand score",
+          data: ideas.map(i => i.score),
+          backgroundColor: [
+            "rgba(198,242,91,0.25)",
+            "rgba(140,177,255,0.25)",
+            "rgba(255,196,99,0.25)",
+            "rgba(191,149,255,0.22)",
+            "rgba(255,143,166,0.22)",
+            "rgba(118,223,208,0.22)"
+          ],
+          borderColor: [
+            "rgba(198,242,91,0.95)",
+            "rgba(140,177,255,0.95)",
+            "rgba(255,196,99,0.95)",
+            "rgba(191,149,255,0.95)",
+            "rgba(255,143,166,0.95)",
+            "rgba(118,223,208,0.95)"
+          ],
+          borderWidth: 1.2,
+          borderRadius: 10,
+          borderSkipped: false
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: "#111722",
+            borderColor: "rgba(255,255,255,0.12)",
+            borderWidth: 1,
+            titleColor: "#f5f2ea",
+            bodyColor: "#afb5c0"
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            suggestedMax: 100,
+            ticks: {
+              color: "#8c94a3",
+              font: { family: "Inter", size: 11 }
+            },
+            grid: { color: "rgba(255,255,255,0.05)" },
+            border: { color: "rgba(255,255,255,0.08)" }
+          },
+          y: {
+            ticks: {
+              color: "#8c94a3",
+              font: { family: "Inter", size: 11 },
+              autoSkip: false
+            },
+            grid: { display: false },
+            border: { color: "rgba(255,255,255,0.08)" }
+          }
+        }
+      }
+    });
+
+    const radarChart = new Chart(document.getElementById("radarChart"), {
+      type: "radar",
+      data: {
+        labels: ["Demand", "Timing", "Buildability", "Margin", "Moat"],
+        datasets: ideas.slice(0, 3).map((idea) => ({
+          label: idea.title,
+          data: [
+            idea.scoreBreakdown.Demand,
+            idea.scoreBreakdown.Timing,
+            idea.scoreBreakdown.Buildability,
+            idea.scoreBreakdown.Margin,
+            idea.scoreBreakdown.Moat
+          ],
+          fill: true,
+          borderColor: idea.accent === "lime" ? "#c6f25b" : idea.accent === "blue" ? "#8cb1ff" : "#ffc463",
+          backgroundColor: idea.rank === 1 ? "rgba(198,242,91,0.14)" : idea.rank === 2 ? "rgba(140,177,255,0.12)" : "rgba(255,196,99,0.12)",
+          pointBackgroundColor: idea.rank === 1 ? "#c6f25b" : idea.rank === 2 ? "#8cb1ff" : "#ffc463",
+          borderWidth: 2
+        }))
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: "bottom",
+            labels: {
+              color: "#afb5c0",
+              usePointStyle: true,
+              pointStyle: "circle",
+              font: { family: "Inter", size: 11 }
+            }
+          }
+        },
+        scales: {
+          r: {
+            angleLines: { color: "rgba(255,255,255,0.08)" },
+            grid: { color: "rgba(255,255,255,0.08)" },
+            pointLabels: { color: "#d9dde5", font: { family: "Inter", size: 11 } },
+            ticks: {
+              display: false
+            },
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        }
+      }
+    });
+
+    window.__reportCharts = { ranking: rankingChart, radar: radarChart };
+  </script>
+  <script src="mena_startup_language.js" defer></script>
+  <script src="mena_startup_theme.js" defer></script>
+  <script src="mena_startup_usecases.js" defer></script>
+  <script src="mena_startup_simulations.js" defer></script>
+</body>
+</html>
